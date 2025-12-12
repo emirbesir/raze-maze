@@ -1,3 +1,5 @@
+using System;
+using UnityEngine;
 
 public class GameManager : SingletonMonoBehaviour<GameManager>
 {
@@ -9,14 +11,14 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
     {
         IsPaused = true;
         Time.timeScale = 0f;
-        OnPauseStateChanged?.Invoke(true);
+        OnPauseStateChanged?.Invoke(this, true);
     }
 
     public void ResumeGame()
     {
         IsPaused = false;
         Time.timeScale = 1f;
-        OnPauseStateChanged?.Invoke(false);
+        OnPauseStateChanged?.Invoke(this, false);
     }
 
     public void TogglePause()
