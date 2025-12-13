@@ -2190,11 +2190,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sniffWispPrefab: {fileID: 2014538522201936455, guid: 0d127b2428a4418f292020deae540e9d, type: 3}
-  baseSniffInterval: 10
+  baseSniffInterval: 5
   minSniffInterval: 2
   reductionPerUpgrade: 0.5
-  wispSpeed: 10
-  wispLifeTime: 5
+  wispSpeed: 7
+  wispLifeTime: 3
 --- !u!1 &1246445831
 GameObject:
   m_ObjectHideFlags: 0
