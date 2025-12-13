@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/_Game/Scenes/LevelTests/Level - 0 Test.unity
+    guid: e845e645cefc172988f9554fe71ce590
+  - enabled: 1
     path: Assets/_Game/Scenes/LevelTests/Level - 1 Test.unity
     guid: 4469a2430f534abc4810ac7c9ffdbbda
   - enabled: 1

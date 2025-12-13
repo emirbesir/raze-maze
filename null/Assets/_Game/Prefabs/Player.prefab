@@ -156,7 +156,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f179706474b21aafa669d69d5213bdc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  moveSpeed: 6
+  moveSpeed: 3
   gravity: -9.81
   jumpHeight: 1.5
 --- !u!114 &7661627881716952986
@@ -172,11 +172,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sniffWispPrefab: {fileID: 2014538522201936455, guid: 0d127b2428a4418f292020deae540e9d, type: 3}
-  baseSniffInterval: 5
-  minSniffInterval: 2
-  reductionPerUpgrade: 0.5
-  wispSpeed: 7
+  sniffSound: {fileID: 8300000, guid: 3f3f1225728826f44ad729341b284899, type: 3}
+  sniffKey: 113
+  sniffDuration: 1
+  sniffCooldown: 3
+  wispSpeed: 3
   wispLifeTime: 3
+  wispSpawnDistance: 1
 --- !u!1 &6025166075073267010
 GameObject:
   m_ObjectHideFlags: 0

@@ -78,8 +78,9 @@ public class RatVisionEffect : MonoBehaviour
 
     public enum VisionPreset
     {
-        VeryPoor,    // Starting rat vision - extremely limited
-        Poor,        // First upgrade
+        VeryPoor,       // Early-game
+        Poor,           // 
+        BelowModerate,        
         Moderate,    // Mid-game
         Good,        // Late-game
         Excellent,   // Max upgrade
@@ -110,18 +111,7 @@ public class RatVisionEffect : MonoBehaviour
         switch (currentPreset)
         { 
             case VisionPreset.VeryPoor:
-                viewDistance = 0.2f;
-                falloff = 0.09f;
-                nearBlurStart = 0.04f;
-                nearBlurStrength = 0.4f;
-                noiseStrength = 0.25f;
-                temporalNoise = 0.08f;
-                vignetteStrength = 0.5f;
-                distortionStrength = 0.015f;
-                break;
-                
-            case VisionPreset.Poor:
-                viewDistance = 0.25f;
+                viewDistance = 0.3f;
                 falloff = 0.12f;
                 nearBlurStart = 0.03f;
                 nearBlurStrength = 0.25f;
@@ -131,7 +121,7 @@ public class RatVisionEffect : MonoBehaviour
                 distortionStrength = 0.01f;
                 break;
                 
-            case VisionPreset.Moderate:
+            case VisionPreset.Poor:
                 viewDistance = 0.35f;
                 falloff = 0.15f;
                 nearBlurStart = 0.02f;
@@ -142,7 +132,18 @@ public class RatVisionEffect : MonoBehaviour
                 distortionStrength = 0.005f;
                 break;
 
-            case VisionPreset.Good:
+            case VisionPreset.BelowModerate:
+                viewDistance = 0.38f;
+                falloff = 0.16f;
+                nearBlurStart = 0.015f;
+                nearBlurStrength = 0.075f;
+                noiseStrength = 0.06f;
+                temporalNoise = 0.02f;
+                vignetteStrength = 0.15f;
+                distortionStrength = 0.003f;
+                break;
+
+            case VisionPreset.Moderate:
                 viewDistance = 0.4f;
                 falloff = 0.18f;
                 nearBlurStart = 0.01f;
@@ -152,9 +153,19 @@ public class RatVisionEffect : MonoBehaviour
                 vignetteStrength = 0.1f;
                 distortionStrength = 0.002f;
                 break;
-            case VisionPreset.Excellent:
+            case VisionPreset.Good:
                 viewDistance = 0.5f;
                 falloff = 0.2f;
+                nearBlurStart = 0.005f;
+                nearBlurStrength = 0.025f;
+                noiseStrength = 0.02f;
+                temporalNoise = 0.007f;
+                vignetteStrength = 0.05f;
+                distortionStrength = 0.001f;
+                break;
+            case VisionPreset.Excellent:
+                viewDistance = 0.55f;
+                falloff = 0.25f;
                 nearBlurStart = 0.0f;
                 nearBlurStrength = 0.0f;
                 noiseStrength = 0.0f;

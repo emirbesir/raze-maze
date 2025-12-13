@@ -6,7 +6,7 @@ public class UpgradeManager : SingletonMonoBehaviour<UpgradeManager>
     [SerializeField] private RatVisionEffect ratVisionEffect;
 
     [Header("Vision Upgrade Settings")]
-    [SerializeField] private int maxVisionLevel = 3;
+    [SerializeField] private int maxVisionLevel = 5;
     [SerializeField] private int currentVisionLevel = 0;
     [Header("Sniff Upgrade Settings")]
     [SerializeField] private int maxSniffLevel = 3;
@@ -36,14 +36,14 @@ public class UpgradeManager : SingletonMonoBehaviour<UpgradeManager>
 
     private void OnEnable()
     {
-        GameEvents.OnVisionUpgraded += HandleVisionUpgraded;
+        GameEvents.OnLevelCompleted += HandleVisionUpgraded;
         GameEvents.OnSniffUpgraded += HandleSniffUpgraded;
         GameEvents.OnHearUpgraded += HandleHearUpgraded;
     }
 
     private void OnDisable()
     {
-        GameEvents.OnVisionUpgraded -= HandleVisionUpgraded;
+        GameEvents.OnLevelCompleted -= HandleVisionUpgraded;
         GameEvents.OnSniffUpgraded -= HandleSniffUpgraded;
         GameEvents.OnHearUpgraded -= HandleHearUpgraded;
     }

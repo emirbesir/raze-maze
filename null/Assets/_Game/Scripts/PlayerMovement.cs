@@ -11,6 +11,12 @@ public class PlayerMovement : MonoBehaviour
     private Transform cameraTransform;
     private CharacterController controller;
     private Vector3 velocity;
+    private bool movementEnabled = true;
+
+    public void SetMovementEnabled(bool enabled)
+    {
+        movementEnabled = enabled;
+    }
 
     private void Awake()
     {
@@ -43,6 +49,8 @@ public class PlayerMovement : MonoBehaviour
 
     private void HandleMovement()
     {
+        if (!movementEnabled) return;
+
         float horizontal = Input.GetAxisRaw("Horizontal");
         float vertical = Input.GetAxisRaw("Vertical");
 
@@ -70,6 +78,8 @@ public class PlayerMovement : MonoBehaviour
 
     private void HandleJump()
     {
+        if (!movementEnabled) return;
+
         if (controller.isGrounded && Input.GetButtonDown("Jump"))
         {
             velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
