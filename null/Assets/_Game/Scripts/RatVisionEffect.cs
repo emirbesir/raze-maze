@@ -93,6 +93,8 @@ public class RatVisionEffect : MonoBehaviour
         
         // CRITICAL: Enable depth and depth-normals textures
         _cam.depthTextureMode = DepthTextureMode.Depth | DepthTextureMode.DepthNormals;
+
+        _cam.depth = -10;
         
         ApplyPreset();
     }
@@ -111,7 +113,7 @@ public class RatVisionEffect : MonoBehaviour
         switch (currentPreset)
         { 
             case VisionPreset.VeryPoor:
-                viewDistance = 0.3f;
+                viewDistance = 0.1f;
                 falloff = 0.12f;
                 nearBlurStart = 0.03f;
                 nearBlurStrength = 0.25f;

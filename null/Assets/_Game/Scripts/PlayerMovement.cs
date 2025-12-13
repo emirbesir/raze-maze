@@ -7,11 +7,17 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float moveSpeed = 6f;
     [SerializeField] private float gravity = -9.81f;
     [SerializeField] private float jumpHeight = 1.5f;
+    [SerializeField] private Transform cameraTransform;
 
-    private Transform cameraTransform;
+    [Header("Camera Settings")]
+    [SerializeField] private float mouseSensitivity = 2f;
+    [SerializeField] private float minVerticalAngle = -90f;
+    [SerializeField] private float maxVerticalAngle = 90f;
+
     private CharacterController controller;
     private Vector3 velocity;
     private bool movementEnabled = true;
+    private float verticalRotation = 0f;
 
     public void SetMovementEnabled(bool enabled)
     {
@@ -21,30 +27,61 @@ public class PlayerMovement : MonoBehaviour
     private void Awake()
     {
         controller = GetComponent<CharacterController>();
-
-        Camera mainCamera = InputUtils.MainCamera;
-        if (mainCamera != null)
-        {
-            cameraTransform = mainCamera.transform;
-        }
-        else
-        {
-            Debug.LogError("[PlayerMovement] MainCamera not found! Movement will be disabled.");
-            enabled = false;
-            return;
-        }
+        
 
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+    }
+
+    private void OnEnable()
+    {
+        GameEvents.OnPauseStateChanged += HandlePauseStateChanged;
+    }
+
+    private void OnDisable()
+    {
+        GameEvents.OnPauseStateChanged -= HandlePauseStateChanged;
+    }
+
+    private void HandlePauseStateChanged(object sender, bool isPaused)
+    {
+        SetMovementEnabled(!isPaused);
+        if (isPaused)
+        {
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+        }
+        else
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+        }
     }
 
     private void Update()
     {
         if (cameraTransform == null) return;
 
+        HandleCamera();
         HandleMovement();
         HandleGravity();
         HandleJump();
+    }
+
+    private void HandleCamera()
+    {
+        if (!movementEnabled) return;
+
+        float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity;
+        float mouseY = Input.GetAxis("Mouse Y") * mouseSensitivity;
+
+        // Horizontal rotation - rotate the player body
+        transform.Rotate(Vector3.up * mouseX);
+
+        // Vertical rotation - rotate the camera
+        verticalRotation -= mouseY;
+        verticalRotation = Mathf.Clamp(verticalRotation, minVerticalAngle, maxVerticalAngle);
+        cameraTransform.localRotation = Quaternion.Euler(verticalRotation, 0f, 0f);
     }
 
     private void HandleMovement()

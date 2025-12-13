@@ -26,18 +26,7 @@ public class Sniff : MonoBehaviour
 
     private void Start()
     {
-        Camera mainCamera = InputUtils.MainCamera;
-        if (mainCamera != null)
-        {
-            spawnPoint = mainCamera.transform;
-        }
-        else
-        {
-            Debug.LogError("[AutoSniff] MainCamera not found! AutoSniff will be disabled.");
-            enabled = false;
-            return;
-        }
-
+        spawnPoint = transform;
         playerMovement = GetComponent<PlayerMovement>();
     }
 

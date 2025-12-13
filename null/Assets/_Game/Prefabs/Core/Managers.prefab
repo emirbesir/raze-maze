@@ -45,7 +45,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ratVisionEffect: {fileID: 0}
-  maxVisionLevel: 6
+  maxVisionLevel: 5
   currentVisionLevel: 0
   maxSniffLevel: 3
   currentSniffLevel: 0
