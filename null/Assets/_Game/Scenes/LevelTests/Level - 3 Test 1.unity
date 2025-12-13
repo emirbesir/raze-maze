@@ -498,11 +498,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 380372674}
   m_CullTransparentMesh: 1
---- !u!4 &555427994 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 396166925782001552, guid: 16f94ab25f27a9cecb6244615d888aaf, type: 3}
-  m_PrefabInstance: {fileID: 1753890840446635649}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &555803973
 GameObject:
   m_ObjectHideFlags: 0
@@ -2514,8 +2509,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 555427994}
-  - {fileID: 825675933}
   - {fileID: 1624721874}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -3302,10 +3295,6 @@ PrefabInstance:
     - target: {fileID: 7136014013039419038, guid: 36101b69a43d66349ba6c3f5c9f348a6, type: 3}
       propertyPath: m_Name
       value: peynir
-      objectReference: {fileID: 0}
-    - target: {fileID: 7136014013039419038, guid: 36101b69a43d66349ba6c3f5c9f348a6, type: 3}
-      propertyPath: m_IsActive
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8531110006148403145, guid: 36101b69a43d66349ba6c3f5c9f348a6, type: 3}
       propertyPath: m_LocalPosition.x
