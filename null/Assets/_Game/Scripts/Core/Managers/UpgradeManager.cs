@@ -6,7 +6,7 @@ public class UpgradeManager : SingletonMonoBehaviour<UpgradeManager>
     [SerializeField] private RatVisionEffect ratVisionEffect;
 
     [Header("Vision Upgrade Settings")]
-    [SerializeField] private int maxVisionLevel = 3;
+    [SerializeField] private int maxVisionLevel = 5;
     [SerializeField] private int currentVisionLevel = 0;
     [Header("Sniff Upgrade Settings")]
     [SerializeField] private int maxSniffLevel = 3;
@@ -36,14 +36,14 @@ public class UpgradeManager : SingletonMonoBehaviour<UpgradeManager>
 
     private void OnEnable()
     {
-        GameEvents.OnVisionUpgraded += HandleVisionUpgraded;
+        GameEvents.OnLevelCompleted += HandleVisionUpgraded;
         GameEvents.OnSniffUpgraded += HandleSniffUpgraded;
         GameEvents.OnHearUpgraded += HandleHearUpgraded;
     }
 
     private void OnDisable()
     {
-        GameEvents.OnVisionUpgraded -= HandleVisionUpgraded;
+        GameEvents.OnLevelCompleted -= HandleVisionUpgraded;
         GameEvents.OnSniffUpgraded -= HandleSniffUpgraded;
         GameEvents.OnHearUpgraded -= HandleHearUpgraded;
     }
@@ -53,7 +53,10 @@ public class UpgradeManager : SingletonMonoBehaviour<UpgradeManager>
         if (currentVisionLevel < maxVisionLevel)
         {
             currentVisionLevel++;
-            ratVisionEffect.UpgradeVision(currentVisionLevel);
+            if (ratVisionEffect != null)
+            {
+                ratVisionEffect.UpgradeVision(currentVisionLevel);
+            }
             SaveUpgrades();
         }
     }
@@ -80,6 +83,12 @@ public class UpgradeManager : SingletonMonoBehaviour<UpgradeManager>
 
     private void LoadUpgrades()
     {
+        if (SaveManager.Instance == null)
+        {
+            Debug.LogWarning("[UpgradeManager] SaveManager not found, using default upgrade levels.");
+            return;
+        }
+
         SaveData data = SaveManager.Instance.Load();
         currentVisionLevel = Mathf.Clamp(data.visionLevel, 0, maxVisionLevel);
         currentSniffLevel = Mathf.Clamp(data.sniffLevel, 0, maxSniffLevel);
@@ -88,6 +97,12 @@ public class UpgradeManager : SingletonMonoBehaviour<UpgradeManager>
 
     private void SaveUpgrades()
     {
+        if (SaveManager.Instance == null)
+        {
+            Debug.LogWarning("[UpgradeManager] SaveManager not found, cannot save upgrades.");
+            return;
+        }
+
         SaveData data = SaveManager.Instance.Load();
         data.visionLevel = currentVisionLevel;
         data.sniffLevel = currentSniffLevel;
