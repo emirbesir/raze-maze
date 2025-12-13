@@ -12987,7 +12987,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 396166925782001552, guid: 16f94ab25f27a9cecb6244615d888aaf, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 8.01
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 396166925782001552, guid: 16f94ab25f27a9cecb6244615d888aaf, type: 3}
       propertyPath: m_LocalPosition.z
@@ -14297,7 +14297,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 769301075}
+  m_Mesh: {fileID: 1152205710}
 --- !u!33 &2052916869
 MeshFilter:
   m_ObjectHideFlags: 10
