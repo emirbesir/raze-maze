@@ -8,6 +8,9 @@ public class Sniff : MonoBehaviour
     [SerializeField] private AudioClip sniffSound;
     [SerializeField] private KeyCode sniffKey = KeyCode.Q;
 
+    [Header("References")]
+    [SerializeField] private RatVisionRealistic visionEffect;
+
     [Header("Sniff Timing")]
     [SerializeField] private float sniffDuration = 1f;
     [SerializeField] private float sniffCooldown = 2f;
@@ -15,9 +18,7 @@ public class Sniff : MonoBehaviour
     [Header("Wisp Settings")]
     [SerializeField] private float wispSpeed = 10f;
     [SerializeField] private float wispLifeTime = 5f;
-    [SerializeField] private float wispSpawnDistance = 1f;
 
-    private Transform spawnPoint;
     private bool isSniffing;
     private float cooldownTimer;
     private PlayerMovement playerMovement;
@@ -26,8 +27,13 @@ public class Sniff : MonoBehaviour
 
     private void Start()
     {
-        spawnPoint = transform;
         playerMovement = GetComponent<PlayerMovement>();
+        
+        // Auto-find vision effect if not assigned
+        if (visionEffect == null)
+        {
+            visionEffect = Camera.main?.GetComponent<RatVisionRealistic>();
+        }
     }
 
     private void Update()
@@ -51,6 +57,12 @@ public class Sniff : MonoBehaviour
         if (playerMovement != null)
         {
             playerMovement.SetMovementEnabled(false);
+        }
+
+        // TRIGGER VISUAL PULSE (the echolocation wave)
+        if (visionEffect != null)
+        {
+            visionEffect.TriggerPulse();
         }
 
         // Play sniff sound
@@ -79,7 +91,7 @@ public class Sniff : MonoBehaviour
     {
         if (sniffWispPrefab == null)
         {
-            Debug.LogWarning("[AutoSniff] Sniff wisp prefab is not assigned!");
+            Debug.LogWarning("[Sniff] Sniff wisp prefab is not assigned!");
             return;
         }
 
@@ -88,7 +100,7 @@ public class Sniff : MonoBehaviour
         if (target != null)
         {
             // Spawn wisp slightly in front of camera in look direction
-            Vector3 spawnPos = spawnPoint.position + spawnPoint.forward * wispSpawnDistance;
+            Vector3 spawnPos = target.transform.position;
             GameObject wispObj = Instantiate(sniffWispPrefab, spawnPos, Quaternion.identity);
 
             SmellWisp wispScript = wispObj.GetComponent<SmellWisp>();

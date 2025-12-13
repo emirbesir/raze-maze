@@ -21,7 +21,7 @@ public class SmellMovement : MonoBehaviour
     {
         if (navMeshAgent != null && targetTransform != null && playerTransform != null)
         {   
-            transform.position = playerTransform.position;
+            transform.position = targetTransform.position;
             StartCoroutine(SetMovementTarget());
         }
     }
@@ -42,7 +42,7 @@ public class SmellMovement : MonoBehaviour
     private IEnumerator SetMovementTarget()
     {
         navMeshAgent.speed = smellSpeed;
-        navMeshAgent.SetDestination(targetTransform.position);
+        navMeshAgent.SetDestination(playerTransform.position);
 
         yield return new WaitForSeconds(smellLifeTime);
 
