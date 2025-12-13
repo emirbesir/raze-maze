@@ -30,7 +30,8 @@ public class UIManager : SingletonMonoBehaviour<UIManager>
 
     private void Start()
     {
-        SyncUI(GameManager.Instance != null && GameManager.Instance.IsPaused);
+        bool isPaused = GameManager.Instance != null && GameManager.Instance.IsPaused;
+        SyncUI(isPaused);
         HideInteractPrompt(this, EventArgs.Empty);
     }
 

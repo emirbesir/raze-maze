@@ -53,7 +53,10 @@ public class UpgradeManager : SingletonMonoBehaviour<UpgradeManager>
         if (currentVisionLevel < maxVisionLevel)
         {
             currentVisionLevel++;
-            ratVisionEffect.UpgradeVision(currentVisionLevel);
+            if (ratVisionEffect != null)
+            {
+                ratVisionEffect.UpgradeVision(currentVisionLevel);
+            }
             SaveUpgrades();
         }
     }
@@ -80,6 +83,12 @@ public class UpgradeManager : SingletonMonoBehaviour<UpgradeManager>
 
     private void LoadUpgrades()
     {
+        if (SaveManager.Instance == null)
+        {
+            Debug.LogWarning("[UpgradeManager] SaveManager not found, using default upgrade levels.");
+            return;
+        }
+
         SaveData data = SaveManager.Instance.Load();
         currentVisionLevel = Mathf.Clamp(data.visionLevel, 0, maxVisionLevel);
         currentSniffLevel = Mathf.Clamp(data.sniffLevel, 0, maxSniffLevel);
@@ -88,6 +97,12 @@ public class UpgradeManager : SingletonMonoBehaviour<UpgradeManager>
 
     private void SaveUpgrades()
     {
+        if (SaveManager.Instance == null)
+        {
+            Debug.LogWarning("[UpgradeManager] SaveManager not found, cannot save upgrades.");
+            return;
+        }
+
         SaveData data = SaveManager.Instance.Load();
         data.visionLevel = currentVisionLevel;
         data.sniffLevel = currentSniffLevel;

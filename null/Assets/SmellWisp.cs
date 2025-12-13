@@ -7,6 +7,7 @@ public class SmellWisp : MonoBehaviour
 {
     private NavMeshAgent agent;
     private ParticleSystem smellParticles;
+    private bool isDissipating = false;
 
     private void Awake()
     {
@@ -43,6 +44,10 @@ public class SmellWisp : MonoBehaviour
 
     private void Dissipate()
     {
+        if (isDissipating) return;
+        isDissipating = true;
+
+        StopAllCoroutines();
         smellParticles.Stop();
         Destroy(gameObject, 0.5f); 
     }

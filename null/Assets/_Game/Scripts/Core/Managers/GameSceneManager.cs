@@ -72,6 +72,12 @@ public class GameSceneManager : SingletonMonoBehaviour<GameSceneManager>
 
     private void SaveProgress(int levelIndex)
     {
+        if (SaveManager.Instance == null)
+        {
+            CurrentLevelIndex = levelIndex;
+            return;
+        }
+
         SaveData data = SaveManager.Instance.Load();
         // Only save if it's a new highest level
         if (levelIndex > data.levelIndex)
@@ -84,6 +90,12 @@ public class GameSceneManager : SingletonMonoBehaviour<GameSceneManager>
 
     private void LoadProgress()
     {
+        if (SaveManager.Instance == null)
+        {
+            CurrentLevelIndex = 0;
+            return;
+        }
+
         SaveData data = SaveManager.Instance.Load();
         CurrentLevelIndex = data.levelIndex;
     }
@@ -91,6 +103,8 @@ public class GameSceneManager : SingletonMonoBehaviour<GameSceneManager>
     public void ResetProgress()
     {
         CurrentLevelIndex = 0;
+
+        if (SaveManager.Instance == null) return;
         
         SaveData data = SaveManager.Instance.Load();
         data.levelIndex = 0;

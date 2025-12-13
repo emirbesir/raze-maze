@@ -10,35 +10,40 @@ public class Cheese : MonoBehaviour
     [SerializeField] private bool isSpoiledCheese = false;
     [SerializeField] private bool isLevelEndCheese = false;
 
+    private bool playerInRange = false;
+
     public int Weight => weight;
     public bool IsSpoiledCheese => isSpoiledCheese;
     public bool IsLevelEndCheese => isLevelEndCheese;
+
+    private void Update()
+    {
+        if (playerInRange && Input.GetKeyDown(KeyCode.E))
+        {
+            Interact();
+        }
+    }
+
+    private void Interact()
+    {
+        GameEvents.RaiseCheeseInteracted();
+
+        if (isLevelEndCheese)
+        {
+            GameEvents.RaiseLevelCompleted();
+        }
+
+        playerInRange = false;
+        gameObject.SetActive(false);
+        Destroy(gameObject, 2f);
+    }
 
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
         {
+            playerInRange = true;
             GameEvents.RaiseEnterCheeseArea();
-        }
-    }
-
-    private void OnTriggerStay(Collider other)
-    {
-        if (other.CompareTag("Player"))
-        {
-            if (Input.GetKeyDown(KeyCode.E))
-            {
-                GameEvents.RaiseCheeseInteracted();
-                
-
-                if (isLevelEndCheese)
-                {
-                    GameEvents.RaiseLevelCompleted();
-                }
-                
-                gameObject.SetActive(false);
-                Destroy(gameObject, 2f);
-            }
         }
     }
 
@@ -46,6 +51,7 @@ public class Cheese : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
+            playerInRange = false;
             GameEvents.RaiseExitCheeseArea();
         }
     }

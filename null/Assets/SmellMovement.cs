@@ -2,6 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
 
+[RequireComponent(typeof(NavMeshAgent))]
 public class SmellMovement : MonoBehaviour
 {
     [SerializeField] private float smellSpeed = 10f;
@@ -18,7 +19,7 @@ public class SmellMovement : MonoBehaviour
 
     private void OnEnable()
     {
-        if (navMeshAgent != null && targetTransform != null)
+        if (navMeshAgent != null && targetTransform != null && playerTransform != null)
         {   
             transform.position = playerTransform.position;
             StartCoroutine(SetMovementTarget());
@@ -27,6 +28,8 @@ public class SmellMovement : MonoBehaviour
 
     private void Update()
     {
+        if (navMeshAgent == null || targetTransform == null) return;
+
         navMeshAgent.Move(transform.forward * smellSpeed * Time.deltaTime);
 
         if (Vector3.Distance(transform.position, targetTransform.position) < 0.5f)

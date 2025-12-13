@@ -16,13 +16,26 @@ public class PlayerMovement : MonoBehaviour
     {
         controller = GetComponent<CharacterController>();
 
-        cameraTransform = InputUtils.MainCamera.transform;
+        Camera mainCamera = InputUtils.MainCamera;
+        if (mainCamera != null)
+        {
+            cameraTransform = mainCamera.transform;
+        }
+        else
+        {
+            Debug.LogError("[PlayerMovement] MainCamera not found! Movement will be disabled.");
+            enabled = false;
+            return;
+        }
+
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }
 
     private void Update()
     {
+        if (cameraTransform == null) return;
+
         HandleMovement();
         HandleGravity();
         HandleJump();

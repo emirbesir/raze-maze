@@ -18,7 +18,19 @@ public class AutoSniff : MonoBehaviour
 
     private void Start()
     {
-        spawnPoint = InputUtils.MainCamera.transform;
+        Camera mainCamera = InputUtils.MainCamera;
+        if (mainCamera != null)
+        {
+            spawnPoint = mainCamera.transform;
+        }
+        else
+        {
+            Debug.LogError("[AutoSniff] MainCamera not found! AutoSniff will be disabled.");
+            enabled = false;
+            return;
+        }
+
+        ResetTimer();
     }
 
     private void Update()
@@ -34,6 +46,12 @@ public class AutoSniff : MonoBehaviour
 
     private void PerformSniff()
     {
+        if (sniffWispPrefab == null)
+        {
+            Debug.LogWarning("[AutoSniff] Sniff wisp prefab is not assigned!");
+            return;
+        }
+
         GameObject target = FindTargetCheese();
 
         if (target != null)
@@ -50,9 +68,13 @@ public class AutoSniff : MonoBehaviour
 
     private void ResetTimer()
     {
-        float reduction = UpgradeManager.Instance.SniffLevel * reductionPerUpgrade;
-        float nextInterval = Mathf.Max(minSniffInterval, baseSniffInterval - reduction);
+        float reduction = 0f;
+        if (UpgradeManager.Instance != null)
+        {
+            reduction = UpgradeManager.Instance.SniffLevel * reductionPerUpgrade;
+        }
 
+        float nextInterval = Mathf.Max(minSniffInterval, baseSniffInterval - reduction);
         timer = nextInterval + Random.Range(0f, 0.5f);
     }
 

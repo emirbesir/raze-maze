@@ -1,4 +1,5 @@
 using System;
+using UnityEngine;
 
 /// <summary>
 /// Central event hub for game-wide events.
@@ -6,6 +7,32 @@ using System;
 /// </summary>
 public static class GameEvents
 {
+    /// <summary>
+    /// Clears all event subscriptions. Called automatically on domain reload.
+    /// </summary>
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ClearAllEvents()
+    {
+        OnGameStarted = null;
+        OnGameRestarted = null;
+        OnGameOver = null;
+        OnPauseStateChanged = null;
+        OnSaveRequested = null;
+        OnLoadRequested = null;
+        OnSaveDeleteRequested = null;
+        OnEnterCheeseArea = null;
+        OnCheeseInteracted = null;
+        OnExitCheeseArea = null;
+        OnLevelStarted = null;
+        OnLevelCompleted = null;
+        OnLevelFailed = null;
+        OnPlayerDied = null;
+        OnPlayerRespawned = null;
+        OnVisionUpgraded = null;
+        OnSniffUpgraded = null;
+        OnHearUpgraded = null;
+    }
+
     // Game Events
     public static event EventHandler OnGameStarted;
     public static event EventHandler OnGameRestarted;
