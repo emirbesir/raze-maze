@@ -27,7 +27,7 @@ Transform:
   m_GameObject: {fileID: 3955086686941223400}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: -0.5, z: -1}
+  m_LocalPosition: {x: 0.00000026821976, y: -0.5000001, z: 0.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -160,7 +160,10 @@ MonoBehaviour:
   moveSpeed: 3
   gravity: -9.81
   jumpHeight: 1.5
-  cameraTransform: {fileID: 0}
+  cameraTransform: {fileID: 5849847122125353723}
+  mouseSensitivity: 2
+  minVerticalAngle: -90
+  maxVerticalAngle: 90
 --- !u!114 &7661627881716952986
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -222,7 +225,7 @@ Camera:
   m_GameObject: {fileID: 5962455631932116022}
   m_Enabled: 1
   serializedVersion: 2
-  m_ClearFlags: 3
+  m_ClearFlags: 4
   m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
@@ -245,14 +248,14 @@ Camera:
     width: 1
     height: 1
   near clip plane: 0.3
-  far clip plane: 1000
-  field of view: 60
+  far clip plane: 50
+  field of view: 90
   orthographic: 0
   orthographic size: 5
   m_Depth: 1
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 119
+    m_Bits: 64
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
@@ -324,7 +327,7 @@ Transform:
   m_GameObject: {fileID: 6274142568330416575}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -1, z: 0, w: 0.0000029504295}
-  m_LocalPosition: {x: -0, y: 0, z: -1.704}
+  m_LocalPosition: {x: 0.000008851288, y: -0.25, z: -0.204}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -341,7 +344,7 @@ Camera:
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 1
-  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
+  m_BackGroundColor: {r: 0, g: 0, b: 0, a: 0}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0
@@ -363,11 +366,11 @@ Camera:
     width: 1
     height: 1
   near clip plane: 0.3
-  far clip plane: 1000
-  field of view: 60
+  far clip plane: 50
+  field of view: 90
   orthographic: 0
   orthographic size: 5
-  m_Depth: 0
+  m_Depth: -10
   m_CullingMask:
     serializedVersion: 2
     m_Bits: 8
@@ -395,12 +398,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ratShader: {fileID: 4800000, guid: 4bc84efb52c15d6a7b4e7e2b9f05abab, type: 3}
-  viewDistance: 0.3
+  viewDistance: 0.1
   falloff: 0.12
   nearBlurStart: 0.03
   nearBlurStrength: 0.25
   edgeColor: {r: 0.85, g: 0.85, b: 0.85, a: 1}
-  backgroundColor: {r: 0.105882354, g: 0.105882354, b: 0.105882354, a: 1}
+  backgroundColor: {r: 0.09803922, g: 0.09803922, b: 0.09803922, a: 1}
   edgeThickness: 0.0015
   depthSensitivity: 2
   normalSensitivity: 1.5

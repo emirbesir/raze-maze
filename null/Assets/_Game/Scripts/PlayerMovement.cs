@@ -33,6 +33,31 @@ public class PlayerMovement : MonoBehaviour
         Cursor.visible = false;
     }
 
+    private void OnEnable()
+    {
+        GameEvents.OnPauseStateChanged += HandlePauseStateChanged;
+    }
+
+    private void OnDisable()
+    {
+        GameEvents.OnPauseStateChanged -= HandlePauseStateChanged;
+    }
+
+    private void HandlePauseStateChanged(object sender, bool isPaused)
+    {
+        SetMovementEnabled(!isPaused);
+        if (isPaused)
+        {
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+        }
+        else
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+        }
+    }
+
     private void Update()
     {
         if (cameraTransform == null) return;
