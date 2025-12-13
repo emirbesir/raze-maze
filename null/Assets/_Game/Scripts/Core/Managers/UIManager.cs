@@ -12,12 +12,12 @@ public class UIManager : SingletonMonoBehaviour<UIManager>
 
     private void OnEnable()
     {
-        GameManager.OnPauseStateChanged += HandlePauseStateChanged;
+        GameEvents.OnPauseStateChanged += HandlePauseStateChanged;
     }
 
     private void OnDisable()
     {
-        GameManager.OnPauseStateChanged -= HandlePauseStateChanged;
+        GameEvents.OnPauseStateChanged -= HandlePauseStateChanged;
     }
 
     private void Start()

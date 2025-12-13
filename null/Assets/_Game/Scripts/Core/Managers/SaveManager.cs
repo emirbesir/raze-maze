@@ -6,8 +6,15 @@ using UnityEngine;
 public class SaveData
 {
     public int levelIndex = 0;
+
+    // Audio Settings
     public float musicVolume = 1f;
     public float sfxVolume = 1f;
+
+    // Upgrade Levels
+    public int visionLevel = 0;
+    public int sniffLevel = 0;
+    public int hearLevel = 0;
 }
 
 public class SaveManager : SingletonMonoBehaviour<SaveManager>

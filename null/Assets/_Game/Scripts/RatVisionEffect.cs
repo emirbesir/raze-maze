@@ -166,9 +166,9 @@ public class RatVisionEffect : MonoBehaviour
         }
     }
 
-    // Call this from your upgrade system
-    public void UpgradeVision(VisionPreset newPreset)
+    public void UpgradeVision(int currentVisionLevel)
     {
+        VisionPreset newPreset = (VisionPreset) currentVisionLevel + 1;
         currentPreset = newPreset;
         ApplyPreset();
     }
