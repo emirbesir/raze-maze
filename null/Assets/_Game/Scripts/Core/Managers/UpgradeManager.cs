@@ -3,7 +3,7 @@ using UnityEngine;
 public class UpgradeManager : SingletonMonoBehaviour<UpgradeManager>
 {
     [Header("References")]
-    [SerializeField] private RatVisionEffect ratVisionEffect;
+    [SerializeField] private RatVisionRealistic ratVisionEffect;
 
     [Header("Vision Upgrade Settings")]
     [SerializeField] private int maxVisionLevel = 5;
