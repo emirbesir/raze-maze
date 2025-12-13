@@ -16,6 +16,21 @@ public class GameSceneManager : SingletonMonoBehaviour<GameSceneManager>
         ContinueGame();
     }
 
+    private void OnEnable()
+    {
+        GameEvents.OnLevelCompleted += HandleLevelCompleted;
+    }
+
+    private void OnDisable()
+    {
+        GameEvents.OnLevelCompleted -= HandleLevelCompleted;
+    }
+
+    private void HandleLevelCompleted(object sender, System.EventArgs e)
+    {
+        LoadNextScene();
+    }
+
     public void ReloadCurrentScene()
     {
         int currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
@@ -47,7 +62,9 @@ public class GameSceneManager : SingletonMonoBehaviour<GameSceneManager>
     public void ContinueGame()
     {
         LoadProgress();
-        if (CurrentLevelIndex > 0 && CurrentLevelIndex < SceneManager.sceneCountInBuildSettings)
+        int currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
+        // Only load if we're not already on the target level
+        if (CurrentLevelIndex > 0 && CurrentLevelIndex < SceneManager.sceneCountInBuildSettings && CurrentLevelIndex != currentSceneIndex)
         {
             SceneManager.LoadScene(CurrentLevelIndex);
         }

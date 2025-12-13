@@ -18,9 +18,9 @@ public static class GameEvents
     public static event EventHandler OnSaveDeleteRequested;
 
     // Cheese Events
-    public static event EventHandler OnCheeseFound;
+    public static event EventHandler OnEnterCheeseArea;
     public static event EventHandler OnCheeseInteracted;
-    public static event EventHandler OnCheeseCollected;
+    public static event EventHandler OnExitCheeseArea;
 
     // Level Events
     public static event EventHandler OnLevelStarted;
@@ -46,9 +46,9 @@ public static class GameEvents
     public static void RaiseLoadRequested() => OnLoadRequested?.Invoke(null, EventArgs.Empty);
     public static void RaiseSaveDeleteRequested() => OnSaveDeleteRequested?.Invoke(null, EventArgs.Empty);
     
-    public static void RaiseCheeseFound() => OnCheeseFound?.Invoke(null, EventArgs.Empty);
+    public static void RaiseEnterCheeseArea() => OnEnterCheeseArea?.Invoke(null, EventArgs.Empty);
     public static void RaiseCheeseInteracted() => OnCheeseInteracted?.Invoke(null, EventArgs.Empty);
-    public static void RaiseCheeseCollected() => OnCheeseCollected?.Invoke(null, EventArgs.Empty);
+    public static void RaiseExitCheeseArea() => OnExitCheeseArea?.Invoke(null, EventArgs.Empty);
 
     public static void RaiseLevelStarted() => OnLevelStarted?.Invoke(null, EventArgs.Empty);
     public static void RaiseLevelCompleted() => OnLevelCompleted?.Invoke(null, EventArgs.Empty);

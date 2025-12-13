@@ -1,10 +1,10 @@
 using UnityEngine;
 
 public class AutoSniff : MonoBehaviour
-{   
+{
     [Header("Settings")]
     [SerializeField] private GameObject sniffWispPrefab;
-    
+
     [Header("Balancing")]
     [SerializeField] private float baseSniffInterval = 5f;
     [SerializeField] private float minSniffInterval = 2f;
@@ -34,14 +34,14 @@ public class AutoSniff : MonoBehaviour
 
     private void PerformSniff()
     {
-        GameObject target = FindNearestCheese();
+        GameObject target = FindTargetCheese();
 
         if (target != null)
         {
             GameObject wispObj = Instantiate(sniffWispPrefab, spawnPoint.position, Quaternion.identity);
-            
+
             SmellWisp wispScript = wispObj.GetComponent<SmellWisp>();
-            if(wispScript != null)
+            if (wispScript != null)
             {
                 wispScript.Initialize(target.transform.position, wispSpeed, wispLifeTime);
             }
@@ -52,25 +52,28 @@ public class AutoSniff : MonoBehaviour
     {
         float reduction = UpgradeManager.Instance.SniffLevel * reductionPerUpgrade;
         float nextInterval = Mathf.Max(minSniffInterval, baseSniffInterval - reduction);
-        
+
         timer = nextInterval + Random.Range(0f, 0.5f);
     }
 
-    private GameObject FindNearestCheese()
+    private GameObject FindTargetCheese()
     {
         GameObject[] cheeses = GameObject.FindGameObjectsWithTag("Cheese");
-        GameObject nearest = null;
-        float minDistance = Mathf.Infinity;
-        
+        GameObject target = null;
+        int highestWeight = int.MinValue;
+
         foreach (var cheese in cheeses)
         {
-            float distance = Vector3.Distance(transform.position, cheese.transform.position);
-            if (distance < minDistance)
+            Cheese cheeseScript = cheese.GetComponent<Cheese>();
+            if (cheeseScript != null)
             {
-                minDistance = distance;
-                nearest = cheese;
+                if (cheeseScript.Weight > highestWeight)
+                {
+                    highestWeight = cheeseScript.Weight;
+                    target = cheese;
+                }
             }
         }
-        return nearest;
+        return target;
     }
 }

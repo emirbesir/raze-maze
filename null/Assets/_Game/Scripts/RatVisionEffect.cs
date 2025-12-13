@@ -108,31 +108,9 @@ public class RatVisionEffect : MonoBehaviour
     private void ApplyPreset()
     {
         switch (currentPreset)
-        {
+        { 
             case VisionPreset.VeryPoor:
-                viewDistance = 0.08f;
-                falloff = 0.05f;
-                nearBlurStart = 0.06f;
-                nearBlurStrength = 0.7f;
-                noiseStrength = 0.4f;
-                temporalNoise = 0.15f;
-                vignetteStrength = 0.75f;
-                distortionStrength = 0.03f;
-                break;
-                
-            case VisionPreset.Poor:
-                viewDistance = 0.12f;
-                falloff = 0.07f;
-                nearBlurStart = 0.05f;
-                nearBlurStrength = 0.55f;
-                noiseStrength = 0.35f;
-                temporalNoise = 0.12f;
-                vignetteStrength = 0.65f;
-                distortionStrength = 0.025f;
-                break;
-                
-            case VisionPreset.Moderate:
-                viewDistance = 0.18f;
+                viewDistance = 0.2f;
                 falloff = 0.09f;
                 nearBlurStart = 0.04f;
                 nearBlurStrength = 0.4f;
@@ -142,7 +120,7 @@ public class RatVisionEffect : MonoBehaviour
                 distortionStrength = 0.015f;
                 break;
                 
-            case VisionPreset.Good:
+            case VisionPreset.Poor:
                 viewDistance = 0.25f;
                 falloff = 0.12f;
                 nearBlurStart = 0.03f;
@@ -153,7 +131,7 @@ public class RatVisionEffect : MonoBehaviour
                 distortionStrength = 0.01f;
                 break;
                 
-            case VisionPreset.Excellent:
+            case VisionPreset.Moderate:
                 viewDistance = 0.35f;
                 falloff = 0.15f;
                 nearBlurStart = 0.02f;
@@ -162,6 +140,27 @@ public class RatVisionEffect : MonoBehaviour
                 temporalNoise = 0.03f;
                 vignetteStrength = 0.2f;
                 distortionStrength = 0.005f;
+                break;
+
+            case VisionPreset.Good:
+                viewDistance = 0.4f;
+                falloff = 0.18f;
+                nearBlurStart = 0.01f;
+                nearBlurStrength = 0.05f;
+                noiseStrength = 0.04f;
+                temporalNoise = 0.015f;
+                vignetteStrength = 0.1f;
+                distortionStrength = 0.002f;
+                break;
+            case VisionPreset.Excellent:
+                viewDistance = 0.5f;
+                falloff = 0.2f;
+                nearBlurStart = 0.0f;
+                nearBlurStrength = 0.0f;
+                noiseStrength = 0.0f;
+                temporalNoise = 0.0f;
+                vignetteStrength = 0.0f;
+                distortionStrength = 0.0f;
                 break;
         }
     }

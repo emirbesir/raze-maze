@@ -141,19 +141,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ratShader: {fileID: 4800000, guid: 4bc84efb52c15d6a7b4e7e2b9f05abab, type: 3}
-  viewDistance: 0.35
-  falloff: 0.15
-  nearBlurStart: 0.02
-  nearBlurStrength: 0.1
+  viewDistance: 0.1
+  falloff: 0.05
+  nearBlurStart: 0.06
+  nearBlurStrength: 0.7
   edgeColor: {r: 0.8, g: 0.8, b: 0.8, a: 1}
   backgroundColor: {r: 0.05, g: 0.05, b: 0.05, a: 1}
   edgeThickness: 0.0015
   depthSensitivity: 2
   normalSensitivity: 1.5
   noiseScale: 50
-  noiseStrength: 0.08
-  distortionStrength: 0.005
-  temporalNoise: 0.03
-  vignetteStrength: 0.2
+  noiseStrength: 0.4
+  distortionStrength: 0.03
+  temporalNoise: 0.15
+  vignetteStrength: 0.75
   chromaticAberration: 0.002
-  currentPreset: 4
+  currentPreset: 0
