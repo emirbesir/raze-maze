@@ -16880,6 +16880,10 @@ PrefabInstance:
       propertyPath: isSpoiledCheese
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4353197636252797653, guid: b1aed26181cd928b3ad27e5aa942b184, type: 3}
+      propertyPath: m_Name
+      value: Cheese
+      objectReference: {fileID: 0}
     - target: {fileID: 4554694678785649876, guid: b1aed26181cd928b3ad27e5aa942b184, type: 3}
       propertyPath: m_LocalPosition.x
       value: -13.1099205
@@ -16919,10 +16923,6 @@ PrefabInstance:
     - target: {fileID: 4554694678785649876, guid: b1aed26181cd928b3ad27e5aa942b184, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4353197636252797653, guid: b1aed26181cd928b3ad27e5aa942b184, type: 3}
-      propertyPath: m_Name
-      value: Cheese
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -17562,6 +17562,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2095656971900136128, guid: 440a3717a981a6e08a3c0071a69d0547, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -20.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 2095656971900136128, guid: 440a3717a981a6e08a3c0071a69d0547, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -2.593
+      objectReference: {fileID: 0}
     - target: {fileID: 4436047901472775162, guid: 440a3717a981a6e08a3c0071a69d0547, type: 3}
       propertyPath: m_Name
       value: Player

@@ -5809,6 +5809,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2095656971900136128, guid: 440a3717a981a6e08a3c0071a69d0547, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -4.829978
+      objectReference: {fileID: 0}
+    - target: {fileID: 2095656971900136128, guid: 440a3717a981a6e08a3c0071a69d0547, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -9.240028
+      objectReference: {fileID: 0}
     - target: {fileID: 4436047901472775162, guid: 440a3717a981a6e08a3c0071a69d0547, type: 3}
       propertyPath: m_Name
       value: Player
