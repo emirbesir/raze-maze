@@ -193,7 +193,7 @@ public class RatVisionRealistic : MonoBehaviour
                 pulseSpeed = 20f;
                 pulseMaxRange = 25f;
                 pulseThickness = 4f;
-                memoryDuration = 2f;        // Çok kısa hafıza
+                memoryDuration = 1f;        // Çok kısa hafıza
                 memoryIntensity = 0.4f;
                 edgeIntensity = 1.8f;
                 break;
@@ -204,7 +204,7 @@ public class RatVisionRealistic : MonoBehaviour
                 pulseSpeed = 25f;
                 pulseMaxRange = 35f;
                 pulseThickness = 5f;
-                memoryDuration = 3f;        // Kısa hafıza
+                memoryDuration = 2f;        // Kısa hafıza
                 memoryIntensity = 0.5f;
                 edgeIntensity = 2f;
                 break;
@@ -215,7 +215,7 @@ public class RatVisionRealistic : MonoBehaviour
                 pulseSpeed = 28f;
                 pulseMaxRange = 45f;
                 pulseThickness = 6f;
-                memoryDuration = 4f;        // Orta hafıza
+                memoryDuration = 3f;        // Orta hafıza
                 memoryIntensity = 0.6f;
                 edgeIntensity = 2.2f;
                 break;
@@ -226,7 +226,7 @@ public class RatVisionRealistic : MonoBehaviour
                 pulseSpeed = 30f;
                 pulseMaxRange = 55f;
                 pulseThickness = 7f;
-                memoryDuration = 5f;        // İyi hafıza
+                memoryDuration = 4f;        // İyi hafıza
                 memoryIntensity = 0.7f;
                 edgeIntensity = 2.5f;
                 break;
@@ -237,7 +237,7 @@ public class RatVisionRealistic : MonoBehaviour
                 pulseSpeed = 35f;
                 pulseMaxRange = 70f;
                 pulseThickness = 9f;
-                memoryDuration = 7f;        // Uzun hafıza
+                memoryDuration = 5f;        // Uzun hafıza
                 memoryIntensity = 0.8f;
                 edgeIntensity = 2.8f;
                 break;
@@ -248,7 +248,7 @@ public class RatVisionRealistic : MonoBehaviour
                 pulseSpeed = 40f;
                 pulseMaxRange = 100f;
                 pulseThickness = 12f;
-                memoryDuration = 10f;       // Çok uzun hafıza!
+                memoryDuration = 6f;       // Çok uzun hafıza!
                 memoryIntensity = 0.9f;
                 edgeIntensity = 3f;
                 break;

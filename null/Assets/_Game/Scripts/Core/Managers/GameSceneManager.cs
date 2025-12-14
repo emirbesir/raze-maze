@@ -1,3 +1,4 @@
+using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class GameSceneManager : SingletonMonoBehaviour<GameSceneManager>
@@ -109,5 +110,10 @@ public class GameSceneManager : SingletonMonoBehaviour<GameSceneManager>
         SaveData data = SaveManager.Instance.Load();
         data.levelIndex = 0;
         SaveManager.Instance.Save(data);
+    }
+
+    public void QuitGame()
+    {
+        Application.Quit();
     }
 }
