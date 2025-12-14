@@ -1,3 +1,4 @@
+using System.Linq.Expressions;
 using UnityEngine;
 
 public class UpgradeManager : SingletonMonoBehaviour<UpgradeManager>
@@ -36,25 +37,26 @@ public class UpgradeManager : SingletonMonoBehaviour<UpgradeManager>
 
     private void OnEnable()
     {
-        GameEvents.OnLevelCompleted += HandleVisionUpgraded;
+        GameEvents.OnCheeseInteracted += HandleVisionUpgraded;
         GameEvents.OnSniffUpgraded += HandleSniffUpgraded;
         GameEvents.OnHearUpgraded += HandleHearUpgraded;
     }
 
     private void OnDisable()
     {
-        GameEvents.OnLevelCompleted -= HandleVisionUpgraded;
+        GameEvents.OnCheeseInteracted -= HandleVisionUpgraded;
         GameEvents.OnSniffUpgraded -= HandleSniffUpgraded;
         GameEvents.OnHearUpgraded -= HandleHearUpgraded;
     }
 
     private void HandleVisionUpgraded(object sender, System.EventArgs e)
-    {
+    {   
         if (currentVisionLevel < maxVisionLevel)
         {
             currentVisionLevel++;
             if (ratVisionEffect != null)
             {
+                Debug.Log("Upgrading vision from level " + currentVisionLevel + " to level " + (int) currentVisionLevel + 1);
                 ratVisionEffect.UpgradeVision(currentVisionLevel);
             }
             SaveUpgrades();

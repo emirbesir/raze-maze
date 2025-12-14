@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 [RequireComponent(typeof(CharacterController))]
@@ -17,7 +18,11 @@ public class PlayerMovement : MonoBehaviour
     private CharacterController controller;
     private Vector3 velocity;
     private bool movementEnabled = true;
+    private bool cameraEnabled = true;
     private float verticalRotation = 0f;
+
+    public float MoveSpeed => moveSpeed;
+    public float JumpHeight => jumpHeight;
 
     public void SetMovementEnabled(bool enabled)
     {
@@ -28,7 +33,6 @@ public class PlayerMovement : MonoBehaviour
     {
         controller = GetComponent<CharacterController>();
         
-
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }
@@ -46,6 +50,7 @@ public class PlayerMovement : MonoBehaviour
     private void HandlePauseStateChanged(object sender, bool isPaused)
     {
         SetMovementEnabled(!isPaused);
+        cameraEnabled = !isPaused;
         if (isPaused)
         {
             Cursor.lockState = CursorLockMode.None;
@@ -70,7 +75,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void HandleCamera()
     {
-        if (!movementEnabled) return;
+        if (!cameraEnabled) return;
 
         float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity;
         float mouseY = Input.GetAxis("Mouse Y") * mouseSensitivity;
@@ -121,5 +126,15 @@ public class PlayerMovement : MonoBehaviour
         {
             velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
         }
+    }
+
+    public void SetMoveSpeed(float newSpeed)
+    {
+        moveSpeed = newSpeed;
+    }
+
+    public void SetJumpHeight(float newJumpHeight)
+    {
+        jumpHeight = newJumpHeight;
     }
 }

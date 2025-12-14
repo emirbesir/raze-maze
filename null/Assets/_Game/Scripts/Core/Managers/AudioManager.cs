@@ -41,6 +41,30 @@ public class AudioManager : SingletonMonoBehaviour<AudioManager>
         }
     }
 
+    public void PlayLoopingSFX(AudioClip clip, Transform parentTransform, float volumeMultiplier = 1f)
+    {
+        if (clip != null)
+        {
+            if (parentTransform.gameObject.TryGetComponent<AudioSource>(out AudioSource existingSource))
+            {
+                if (existingSource.clip == clip && existingSource.isPlaying)
+                {
+                    return; // Already playing this clip
+                }
+                else
+                {
+                    Destroy(existingSource); // Remove old source
+                }
+            }
+
+            AudioSource loopingSource = parentTransform.gameObject.AddComponent<AudioSource>();
+            loopingSource.clip = clip;
+            loopingSource.volume = sfxVolume * volumeMultiplier;
+            loopingSource.loop = true;
+            loopingSource.Play();
+        }
+    }
+
     public void PlayMusic(AudioClip clip, float volumeMultiplier = 1f)
     {
         if (clip != null && musicSource.clip != clip)

@@ -4,7 +4,6 @@ using System.Collections;
 public class Sniff : MonoBehaviour
 {
     [Header("Settings")]
-    [SerializeField] private GameObject sniffWispPrefab;
     [SerializeField] private AudioClip sniffSound;
     [SerializeField] private KeyCode sniffKey = KeyCode.Q;
 
@@ -14,10 +13,6 @@ public class Sniff : MonoBehaviour
     [Header("Sniff Timing")]
     [SerializeField] private float sniffDuration = 1f;
     [SerializeField] private float sniffCooldown = 2f;
-
-    [Header("Wisp Settings")]
-    [SerializeField] private float wispSpeed = 10f;
-    [SerializeField] private float wispLifeTime = 5f;
 
     private bool isSniffing;
     private float cooldownTimer;
@@ -74,9 +69,6 @@ public class Sniff : MonoBehaviour
         // Wait for sniff duration (player stays still)
         yield return new WaitForSeconds(sniffDuration);
 
-        // Spawn wisp in look direction
-        SpawnWisp();
-
         // Re-enable movement
         if (playerMovement != null)
         {
@@ -85,50 +77,5 @@ public class Sniff : MonoBehaviour
 
         isSniffing = false;
         cooldownTimer = sniffCooldown;
-    }
-
-    private void SpawnWisp()
-    {
-        if (sniffWispPrefab == null)
-        {
-            Debug.LogWarning("[Sniff] Sniff wisp prefab is not assigned!");
-            return;
-        }
-
-        GameObject target = FindTargetCheese();
-
-        if (target != null)
-        {
-            // Spawn wisp slightly in front of camera in look direction
-            Vector3 spawnPos = target.transform.position;
-            GameObject wispObj = Instantiate(sniffWispPrefab, spawnPos, Quaternion.identity);
-
-            SmellWisp wispScript = wispObj.GetComponent<SmellWisp>();
-            if (wispScript != null)
-            {
-                wispScript.Initialize(target.transform.position, wispSpeed, wispLifeTime);
-            }
-        }
-    }
-
-    private GameObject FindTargetCheese()
-    {
-        GameObject[] cheeses = GameObject.FindGameObjectsWithTag("Cheese");
-        GameObject target = null;
-        int highestWeight = int.MinValue;
-
-        foreach (var cheese in cheeses)
-        {
-            Cheese cheeseScript = cheese.GetComponent<Cheese>();
-            if (cheeseScript != null)
-            {
-                if (cheeseScript.Weight > highestWeight)
-                {
-                    highestWeight = cheeseScript.Weight;
-                    target = cheese;
-                }
-            }
-        }
-        return target;
     }
 }

@@ -194,7 +194,7 @@ Transform:
   m_GameObject: {fileID: 5547009952722540855}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -1, z: 0, w: 0.0000029504295}
-  m_LocalPosition: {x: 0.000008851288, y: -0.25, z: -0.204}
+  m_LocalPosition: {x: 0, y: -0.25, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -280,6 +280,9 @@ MonoBehaviour:
   pulseThickness: 4
   pulseFadeSpeed: 1
   pulseMaxRange: 25
+  memoryDuration: 2
+  memoryIntensity: 0.4
+  memoryColor: {r: 0.6, g: 0.55, b: 0.45, a: 1}
   edgeColor: {r: 0.9, g: 0.85, b: 0.7, a: 1}
   edgeIntensity: 1.8
   edgeSampleDistance: 0.002
@@ -317,7 +320,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7236370974091517670}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 1, z: -0, w: 0.0000029504295}
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
   m_LocalPosition: {x: 8, y: 1, z: -14}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -383,15 +386,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01a269f0e87b35e0f951938ccf2dd523, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sniffWispPrefab: {fileID: 2014538522201936455, guid: 0d127b2428a4418f292020deae540e9d, type: 3}
   sniffSound: {fileID: 8300000, guid: 3f3f1225728826f44ad729341b284899, type: 3}
   sniffKey: 113
   visionEffect: {fileID: 6738322556411379227}
   sniffDuration: 1
   sniffCooldown: 2
-  wispSpeed: 10
-  wispLifeTime: 5
-  wispSpawnDistance: 1
 --- !u!1 &8254071674683149015
 GameObject:
   m_ObjectHideFlags: 0
