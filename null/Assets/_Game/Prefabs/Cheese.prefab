@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 4971930066908379448}
   - component: {fileID: 6762534448943194671}
   - component: {fileID: 4619675899599528515}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -116,7 +116,7 @@ GameObject:
   - component: {fileID: 4554694678785649876}
   - component: {fileID: 3782980294847290535}
   - component: {fileID: -3432253247136141392}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cheese
   m_TagString: Cheese
   m_Icon: {fileID: 0}
@@ -184,7 +184,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1641414309391016030}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: GFX
   m_TagString: Untagged
   m_Icon: {fileID: 0}
