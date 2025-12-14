@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameManager : SingletonMonoBehaviour<GameManager>
 {
@@ -8,6 +9,16 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
     private void Start()
     {
         IsPaused = false;
+    }
+
+    private void OnEnable()
+    {
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    private void OnDisable()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
     }
 
     public void PauseGame()
@@ -42,5 +53,10 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
         {
             TogglePause();
         }
+    }
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        ResumeGame();
     }
 }

@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class AudioManager : SingletonMonoBehaviour<AudioManager>
@@ -28,10 +29,10 @@ public class AudioManager : SingletonMonoBehaviour<AudioManager>
         musicSource.loop = true;
     }
 
-    private void Start()
-    {
-        LoadAudioSettings();
-    }
+    // private void Start()
+    // {
+    //     LoadAudioSettings();
+    // }
 
     public void PlaySFX(AudioClip clip, float volumeMultiplier = 1f)
     {
@@ -84,37 +85,49 @@ public class AudioManager : SingletonMonoBehaviour<AudioManager>
     {
         musicVolume = Mathf.Clamp01(volume);
         musicSource.volume = musicVolume;
-        SaveAudioSettings();
+        //SaveAudioSettings();
     }
 
     public void SetSFXVolume(float volume)
     {
         sfxVolume = Mathf.Clamp01(volume);
-        SaveAudioSettings();
+        //SaveAudioSettings();
     }
 
-    private void SaveAudioSettings()
+    public void StopLoopingSFX(AudioClip walkSound, Transform transform)
     {
-        SaveData data = SaveManager.Instance.Load();
-        data.musicVolume = musicVolume;
-        data.sfxVolume = sfxVolume;
-        SaveManager.Instance.Save(data);
+        if (transform.gameObject.TryGetComponent<AudioSource>(out AudioSource existingSource))
+        {
+            if (existingSource.clip == walkSound)
+            {
+                existingSource.Stop();
+                Destroy(existingSource);
+            }
+        }
     }
 
-    private void LoadAudioSettings()
-    {
-        SaveData data = SaveManager.Instance.Load();
-        musicVolume = Mathf.Clamp01(data.musicVolume);
-        sfxVolume = Mathf.Clamp01(data.sfxVolume);
-        
-        musicSource.volume = musicVolume;
-    }
+    // private void SaveAudioSettings()
+    // {
+    //     SaveData data = SaveManager.Instance.Load();
+    //     data.musicVolume = musicVolume;
+    //     data.sfxVolume = sfxVolume;
+    //     SaveManager.Instance.Save(data);
+    // }
 
-    private void ResetAudioSettings()
-    {
-        musicVolume = 1f;
-        sfxVolume = 1f;
-        musicSource.volume = musicVolume;
-        SaveAudioSettings();
-    }
+    // private void LoadAudioSettings()
+    // {
+    //     SaveData data = SaveManager.Instance.Load();
+    //     musicVolume = Mathf.Clamp01(data.musicVolume);
+    //     sfxVolume = Mathf.Clamp01(data.sfxVolume);
+
+    //     musicSource.volume = musicVolume;
+    // }
+
+    // private void ResetAudioSettings()
+    // {
+    //     musicVolume = 1f;
+    //     sfxVolume = 1f;
+    //     musicSource.volume = musicVolume;
+    //     SaveAudioSettings();
+    // }
 }

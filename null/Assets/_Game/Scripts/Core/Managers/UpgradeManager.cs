@@ -27,12 +27,30 @@ public class UpgradeManager : SingletonMonoBehaviour<UpgradeManager>
     protected override void Awake()
     {
         base.Awake();
+
     }
 
     private void Start()
     {
-        LoadUpgrades();
+        //LoadUpgrades();
         ApplyAllUpgrades();
+                if (ratVisionEffect == null)
+        {
+            ratVisionEffect = FindObjectOfType<RatVisionRealistic>();
+            if (ratVisionEffect == null)
+            {
+                Debug.LogWarning("[UpgradeManager] RatVisionRealistic not found in the scene.");
+                ratVisionEffect = Camera.main?.GetComponent<RatVisionRealistic>();
+                if (ratVisionEffect == null)
+                {
+                    Debug.LogError("[UpgradeManager] RatVisionRealistic component not found on the main camera.");
+                    
+                }
+            }
+
+
+
+        }
     }
 
     private void OnEnable()
@@ -51,6 +69,20 @@ public class UpgradeManager : SingletonMonoBehaviour<UpgradeManager>
 
     private void HandleVisionUpgraded(object sender, System.EventArgs e)
     {   
+        if (ratVisionEffect == null)
+        {
+            ratVisionEffect = FindObjectOfType<RatVisionRealistic>();
+            if (ratVisionEffect == null)
+            {
+                Debug.LogWarning("[UpgradeManager] RatVisionRealistic not found in the scene.");
+                ratVisionEffect = Camera.main?.GetComponent<RatVisionRealistic>();
+                if (ratVisionEffect == null)
+                {
+                    Debug.LogError("[UpgradeManager] RatVisionRealistic component not found on the main camera.");
+                    return;
+                }
+            }
+        }
         if (currentVisionLevel < maxVisionLevel)
         {
             currentVisionLevel++;
@@ -59,7 +91,7 @@ public class UpgradeManager : SingletonMonoBehaviour<UpgradeManager>
                 Debug.Log("Upgrading vision from level " + currentVisionLevel + " to level " + (int) currentVisionLevel + 1);
                 ratVisionEffect.UpgradeVision(currentVisionLevel);
             }
-            SaveUpgrades();
+            //SaveUpgrades();
         }
     }
 
@@ -69,7 +101,7 @@ public class UpgradeManager : SingletonMonoBehaviour<UpgradeManager>
         {
             currentSniffLevel++;
             // Implement sniff upgrade effects here
-            SaveUpgrades();
+            //SaveUpgrades();
         }
     }
 
@@ -79,38 +111,38 @@ public class UpgradeManager : SingletonMonoBehaviour<UpgradeManager>
         {
             currentHearLevel++;
             // Implement hear upgrade effects here
-            SaveUpgrades();
+            //SaveUpgrades();
         }
     }
 
-    private void LoadUpgrades()
-    {
-        if (SaveManager.Instance == null)
-        {
-            Debug.LogWarning("[UpgradeManager] SaveManager not found, using default upgrade levels.");
-            return;
-        }
+    // private void LoadUpgrades()
+    // {
+    //     if (SaveManager.Instance == null)
+    //     {
+    //         Debug.LogWarning("[UpgradeManager] SaveManager not found, using default upgrade levels.");
+    //         return;
+    //     }
 
-        SaveData data = SaveManager.Instance.Load();
-        currentVisionLevel = Mathf.Clamp(data.visionLevel, 0, maxVisionLevel);
-        currentSniffLevel = Mathf.Clamp(data.sniffLevel, 0, maxSniffLevel);
-        currentHearLevel = Mathf.Clamp(data.hearLevel, 0, maxHearLevel);
-    }
+    //     SaveData data = SaveManager.Instance.Load();
+    //     currentVisionLevel = Mathf.Clamp(data.visionLevel, 0, maxVisionLevel);
+    //     currentSniffLevel = Mathf.Clamp(data.sniffLevel, 0, maxSniffLevel);
+    //     currentHearLevel = Mathf.Clamp(data.hearLevel, 0, maxHearLevel);
+    // }
 
-    private void SaveUpgrades()
-    {
-        if (SaveManager.Instance == null)
-        {
-            Debug.LogWarning("[UpgradeManager] SaveManager not found, cannot save upgrades.");
-            return;
-        }
+    // private void SaveUpgrades()
+    // {
+    //     if (SaveManager.Instance == null)
+    //     {
+    //         Debug.LogWarning("[UpgradeManager] SaveManager not found, cannot save upgrades.");
+    //         return;
+    //     }
 
-        SaveData data = SaveManager.Instance.Load();
-        data.visionLevel = currentVisionLevel;
-        data.sniffLevel = currentSniffLevel;
-        data.hearLevel = currentHearLevel;
-        SaveManager.Instance.Save(data);
-    }
+    //     SaveData data = SaveManager.Instance.Load();
+    //     data.visionLevel = currentVisionLevel;
+    //     data.sniffLevel = currentSniffLevel;
+    //     data.hearLevel = currentHearLevel;
+    //     SaveManager.Instance.Save(data);
+    // }
 
     private void ApplyAllUpgrades()
     {
@@ -132,7 +164,7 @@ public class UpgradeManager : SingletonMonoBehaviour<UpgradeManager>
         currentVisionLevel = 0;
         currentSniffLevel = 0;
         currentHearLevel = 0;
-        SaveUpgrades();
+        //SaveUpgrades();
         ApplyAllUpgrades();
     }
 }

@@ -10,12 +10,15 @@ public class Fan : MonoBehaviour
     [SerializeField] private Transform fanBlades;
     [SerializeField] private AudioClip fanSound;
 
+    private BoxCollider fanCollider;
+
     private bool isActive = true;
 
     private void Start()
     {
         if (fanSound != null)
         AudioManager.Instance.PlayLoopingSFX(fanSound, transform);
+        fanCollider = GetComponent<BoxCollider>();
     }
 
     private void OnEnable()
@@ -35,20 +38,13 @@ public class Fan : MonoBehaviour
         fanBlades.Rotate(Vector3.right, rotateSpeed * Time.deltaTime);
     }
 
-    private void OnTriggerEnter(Collider other)
-    {
-        if (other.CompareTag("Player") && isActive)
-        {
-            GameEvents.RaisePlayerDied();
-        }
-    }
-
     private void HandlePlateReleased(object sender, System.EventArgs e)
     {
         if (!isActive)
         {
             StartCoroutine(LerpFanToTargetSpeed(0f, rotateSpeed));
             isActive = true;
+            fanCollider.enabled = true;
         }
     }
 
@@ -58,6 +54,7 @@ public class Fan : MonoBehaviour
         {
             StartCoroutine(LerpFanToTargetSpeed(rotateSpeed, 0f));
             isActive = false;
+            fanCollider.enabled = false;
         }
     }
 

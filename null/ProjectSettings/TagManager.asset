@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Cheese
   - Box
+  - DeathMenu
   layers:
   - Default
   - TransparentFX

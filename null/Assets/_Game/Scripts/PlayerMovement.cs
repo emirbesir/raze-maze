@@ -1,5 +1,5 @@
-using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.XR;
 
 [RequireComponent(typeof(CharacterController))]
 public class PlayerMovement : MonoBehaviour
@@ -15,6 +15,10 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float minVerticalAngle = -90f;
     [SerializeField] private float maxVerticalAngle = 90f;
 
+    [SerializeField] private AudioClip walkSound;
+    [SerializeField] private Animator handAnimator;
+
+    private bool currentlyWalkingSoundPlaying = false;
     private CharacterController controller;
     private Vector3 velocity;
     private bool movementEnabled = true;
@@ -105,6 +109,25 @@ public class PlayerMovement : MonoBehaviour
 
         Vector3 move = (forward * vertical + right * horizontal).normalized * moveSpeed;
         controller.Move(move * Time.deltaTime);
+
+        if (move.magnitude > 0.1f)
+        {
+            if (!currentlyWalkingSoundPlaying && walkSound != null)
+            {
+                AudioManager.Instance.PlayLoopingSFX(walkSound, transform);
+                currentlyWalkingSoundPlaying = true;
+                handAnimator.SetBool("IsWalking", true);
+            }
+        }
+        else
+        {
+            if (currentlyWalkingSoundPlaying)
+            {
+                AudioManager.Instance.StopLoopingSFX(walkSound, transform);
+                currentlyWalkingSoundPlaying = false;
+                handAnimator.SetBool("IsWalking", false);
+            }
+        }
     }
 
     private void HandleGravity()
