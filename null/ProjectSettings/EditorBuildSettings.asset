@@ -12,6 +12,9 @@ EditorBuildSettings:
     path: Assets/_Game/Scenes/Final/Storyboard.unity
     guid: 010707ec49840ce968fcd5646cb3ba87
   - enabled: 1
-    path: Assets/_Game/Scenes/Final/Vent0.unity
+    path: Assets/_Game/Scenes/Final/Vent1.unity
     guid: 357c547b224888ebcac29548aa64d6b7
+  - enabled: 1
+    path: Assets/_Game/Scenes/Final/FINAL.unity
+    guid: 2b5859ac8fd8d88edab65b47ec2dca7c
   m_configObjects: {}
