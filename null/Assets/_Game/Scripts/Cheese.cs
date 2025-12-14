@@ -10,6 +10,9 @@ public class Cheese : MonoBehaviour
     [SerializeField] private bool isSpoiledCheese = false;
     [SerializeField] private bool isLevelEndCheese = false;
 
+    [Header("Interaction")]
+    [SerializeField] private AudioClip interactSound;
+
     private bool playerInRange = false;
 
     public int Weight => weight;
@@ -27,6 +30,8 @@ public class Cheese : MonoBehaviour
     private void Interact()
     {
         GameEvents.RaiseCheeseInteracted();
+
+        AudioManager.Instance.PlaySFX(interactSound);
 
         if (isLevelEndCheese)
         {

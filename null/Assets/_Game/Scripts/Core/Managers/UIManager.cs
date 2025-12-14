@@ -78,7 +78,7 @@ public class UIManager : SingletonMonoBehaviour<UIManager>
     private void ShowUpgradePrompt(object sender, EventArgs e)
     {
         if (upgradePrompt != null)
-        {   
+        {
             RectTransform rectTransform = upgradePrompt.GetComponent<RectTransform>();
             TMP_Text text = upgradePrompt.GetComponent<TMP_Text>();
             Tween moveUp = rectTransform.DOAnchorPos(

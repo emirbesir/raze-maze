@@ -6,24 +6,12 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/_Game/Scenes/LevelTests/Level - 0 Test.unity
-    guid: e845e645cefc172988f9554fe71ce590
+    path: Assets/_Game/Scenes/Final/MainMenu.unity
+    guid: 8698c7e983d794d5eb2b0499afab6645
   - enabled: 1
-    path: Assets/_Game/Scenes/LevelTests/Level - 1 Test.unity
-    guid: 4469a2430f534abc4810ac7c9ffdbbda
+    path: Assets/_Game/Scenes/Final/Storyboard.unity
+    guid: 010707ec49840ce968fcd5646cb3ba87
   - enabled: 1
-    path: Assets/_Game/Scenes/LevelTests/Level - 2 Test.unity
-    guid: 3c82a41e9e594484db27ae5636a6fc6c
-  - enabled: 0
-    path: Assets/_Game/Scenes/LevelTests/Level - 3 Test.unity
-    guid: 687f0c872cd30ec0bac0ab4feecd9668
-  - enabled: 1
-    path: Assets/_Game/Scenes/LevelTests/Level - 4 Test.unity
-    guid: 38a4d81972c808a1680730aea595e10d
-  - enabled: 1
-    path: Assets/_Game/Scenes/LevelTests/Level - 5 Test.unity
-    guid: 0e9c8370ed5b62c8da615ca7eda22254
-  - enabled: 1
-    path: Assets/_Game/Scenes/LevelTests/New Scene.unity
-    guid: e72db14d67e318647bceb83d3a7574d1
+    path: Assets/_Game/Scenes/Final/Vent0.unity
+    guid: 357c547b224888ebcac29548aa64d6b7
   m_configObjects: {}

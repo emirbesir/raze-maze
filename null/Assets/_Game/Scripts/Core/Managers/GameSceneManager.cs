@@ -12,11 +12,6 @@ public class GameSceneManager : SingletonMonoBehaviour<GameSceneManager>
         base.Awake();
     }
 
-    private void Start()
-    {
-        ContinueGame();
-    }
-
     private void OnEnable()
     {
         GameEvents.OnLevelCompleted += HandleLevelCompleted;
@@ -44,7 +39,7 @@ public class GameSceneManager : SingletonMonoBehaviour<GameSceneManager>
         if (nextSceneIndex >= SceneManager.sceneCountInBuildSettings) return;
 
         // Save progress when advancing to next level
-        SaveProgress(nextSceneIndex);
+        //SaveProgress(nextSceneIndex);
         SceneManager.LoadScene(nextSceneIndex);
     }
 
@@ -62,7 +57,7 @@ public class GameSceneManager : SingletonMonoBehaviour<GameSceneManager>
 
     public void ContinueGame()
     {
-        LoadProgress();
+        // LoadProgress();
         int currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
         // Only load if we're not already on the target level
         if (CurrentLevelIndex > 0 && CurrentLevelIndex < SceneManager.sceneCountInBuildSettings && CurrentLevelIndex != currentSceneIndex)
@@ -71,46 +66,46 @@ public class GameSceneManager : SingletonMonoBehaviour<GameSceneManager>
         }
     }
 
-    private void SaveProgress(int levelIndex)
-    {
-        if (SaveManager.Instance == null)
-        {
-            CurrentLevelIndex = levelIndex;
-            return;
-        }
+    // private void SaveProgress(int levelIndex)
+    // {
+    //     if (SaveManager.Instance == null)
+    //     {
+    //         CurrentLevelIndex = levelIndex;
+    //         return;
+    //     }
 
-        SaveData data = SaveManager.Instance.Load();
-        // Only save if it's a new highest level
-        if (levelIndex > data.levelIndex)
-        {
-            data.levelIndex = levelIndex;
-            SaveManager.Instance.Save(data);
-        }
-        CurrentLevelIndex = levelIndex;
-    }
+    //     SaveData data = SaveManager.Instance.Load();
+    //     // Only save if it's a new highest level
+    //     if (levelIndex > data.levelIndex)
+    //     {
+    //         data.levelIndex = levelIndex;
+    //         SaveManager.Instance.Save(data);
+    //     }
+    //     CurrentLevelIndex = levelIndex;
+    // }
 
-    private void LoadProgress()
-    {
-        if (SaveManager.Instance == null)
-        {
-            CurrentLevelIndex = 0;
-            return;
-        }
+    // private void LoadProgress()
+    // {
+    //     if (SaveManager.Instance == null)
+    //     {
+    //         CurrentLevelIndex = 0;
+    //         return;
+    //     }
 
-        SaveData data = SaveManager.Instance.Load();
-        CurrentLevelIndex = data.levelIndex;
-    }
+    //     SaveData data = SaveManager.Instance.Load();
+    //     CurrentLevelIndex = data.levelIndex;
+    // }
 
-    public void ResetProgress()
-    {
-        CurrentLevelIndex = 0;
+    // public void ResetProgress()
+    // {
+    //     CurrentLevelIndex = 0;
 
-        if (SaveManager.Instance == null) return;
+    //     if (SaveManager.Instance == null) return;
         
-        SaveData data = SaveManager.Instance.Load();
-        data.levelIndex = 0;
-        SaveManager.Instance.Save(data);
-    }
+    //     SaveData data = SaveManager.Instance.Load();
+    //     data.levelIndex = 0;
+    //     SaveManager.Instance.Save(data);
+    // }
 
     public void QuitGame()
     {
